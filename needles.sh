@@ -1,1 +1,1 @@
-echo 45
+grep -o -i not hay.txt | wc -l
