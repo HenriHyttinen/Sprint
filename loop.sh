@@ -4,5 +4,5 @@ input=100
 fi
 for i in $(seq $input)
 do
-printf "$i times I've henrijuhanihyttinen\n"
+printf "$i times I've printed henrijuhanihyttinen\n"
 done
