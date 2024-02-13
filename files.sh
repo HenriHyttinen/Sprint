@@ -1,7 +1,8 @@
 touch a ! '\' '"'
 mkdir '"'
-cp '!' \'\/
-if [ "$move_A" = "yes"]; then
-mv a \`\/
-elif [ "$move_A" = "no"]; then
+cp '!' \'
+if [ "$MOVE_A" = "yes" ]; then
+mv a \`
+elif [ "$MOVE_A" = "no" ]; then
 rm a
+fi
