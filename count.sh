@@ -1,5 +1,5 @@
-#find the toal number of files and directories in the current directory and sub-directories
-total_items=$(find . -type f -o -type d | wc -1)
+# find the total number of files and directories in the current directory and sub-directories
+total_items=$(find . -type f -o -type d | wc -l)
 
 # Multiply the count by 5
 result=$((total_items *5))
