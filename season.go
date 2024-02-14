@@ -17,6 +17,6 @@ func Season(month string) string {
 	case "sep", "oct", "nov":
 		return "autumn"
 	default:
-		return fmt.Sprint("invalid input: %s", month)
+		return fmt.Sprint("invalid input: ", month)
 	}
 }
