@@ -1,6 +1,7 @@
 package sprint
 
 func Season(month string) string {
+
 	switch month {
 	case "jan", "feb", "dec":
 		return "winter"
