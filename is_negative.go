@@ -1,11 +1,10 @@
 package sprint
 
 import (
-	"fmt"
-	"sprint"
-	) 
+	"fmt"	
+)
 
-func isNegative(n int)bool{
+func IsNegative(n int) bool {
 	if n < 0 {return true}
 	else {return false}
 	
