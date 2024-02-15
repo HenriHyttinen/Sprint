@@ -4,24 +4,24 @@ import "fmt"
 
 func Pairs() string {
 	var pairs string
-	for i := 0; i <= 9; i++ {
 
-		for j := i; j <= 9; j++ {
-
-			for k := i; k <= 9; k++ {
-				var start int
-				if k == i {
-					start = j + 1
-				} else {
-					start = 0
+	for tens1 := 0; tens1 <= 9; tens1++ {
+		for ones1 := 0; ones1 <= 9; ones1++ {
+			for tens2 := tens1; tens2 <= 9; tens2++ {
+				start := 0
+				if tens1 == tens2 {
+					start = ones1 + 1
 				}
-				for l := start; l <= 9; l++ {
-					pairs += fmt.Sprintf("%02d %02d, ", i*10+j, k*10+l)
+				for ones2 := start; ones2 <= 9; ones2++ {
+					pairs += fmt.Sprintf("%02d %02d, ", tens1*10+ones1, tens2*10+ones2)
 				}
 			}
 		}
 	}
-	pairs = pairs[:len(pairs)-2]
+
+	if len(pairs) > 2 {
+		pairs = pairs[:len(pairs)-2]
+	}
 
 	return pairs
 }
