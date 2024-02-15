@@ -19,8 +19,12 @@ func Countdown(n int) string {
 
 		countdown += numStr
 
-		if i > 0 {
+		if i > 1 {
 			countdown += ", "
+		} else if i == 1 && n%2 == 0 {
+			countdown += " "
+		} else if i == 1 && n%2 != 0 {
+			countdown += ""
 		} else {
 			countdown += "!"
 		}
