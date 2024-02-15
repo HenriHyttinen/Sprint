@@ -1,34 +1,36 @@
 package sprint
 
 func Countdown(n int) string {
-	var countdown string
+	var result string
+	for x := n; x >= 0; x -= 2 {
+		result += intToASCII(x)
 
-	for i := n; i >= 0; i -= 2 {
-		var numStr string
-
-		if i == 0 {
-			numStr = "0"
-		} else {
-			temp := i
-			for temp > 0 {
-				digit := temp % 10
-				numStr = string(rune('0'+digit)) + numStr
-				temp /= 10
-			}
-		}
-
-		countdown += numStr
-
-		if i > 1 {
-			countdown += ", "
-		} else if i == 1 && n%2 == 0 {
-			countdown += " "
-		} else if i == 1 && n%2 != 0 {
-			countdown += ""
-		} else {
-			countdown += "!"
+		if x > 0 {
+			result += ", "
 		}
 	}
 
-	return countdown
+	if n % 2 != 0{
+	result += "0!"
+	} else {
+	result += "!"
+	}
+
+	return result
+
+}
+
+func intToASCII(n int) string {
+	digits := "0123456789"
+	var result string
+	if n == 0 {
+		return "0"
+	}
+
+	for n > 0 {
+		digit := n % 10
+		n /= 10
+		result = string(digits[digit]) + result
+	}
+	return result
 }
