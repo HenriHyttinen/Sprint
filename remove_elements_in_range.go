@@ -1,20 +1,15 @@
 package sprint
 
 func RemoveElementsInRange(arr []float64, from, to int) []float64 {
-    if from < 0 {
-        from = 0
-    } else if from >= len(arr) {
-        from = len(arr) - 1
-    }
-    if to < 0 {
-        to = 0
-    } else if to >= len(arr) {
-        to = len(arr) - 1
-    }
+    newarr := []float64{}
+	if to < from {
+		from, to = to, from
+	}
 
-    if from > to {
-        from, to = to, from
-    }
-
-    return append(arr[:from+1], arr[to:]...)
+	for i := 0; i <= len(arr)-1; i++ {
+		if i < from || i >= to {
+			newarr = append(newarr, arr[i])
+		}
+	}
+	return newarr
 }
