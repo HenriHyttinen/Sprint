@@ -1,12 +1,15 @@
 package sprint
 
-import "unicode"
-
 func IsLower(s string) bool {
-	for _, char := range s {
-		if !unicode.IsLower(char) {
-			return false
-		}
-	}
-	return true
+    var islower bool
+
+    for i := 0; i <= len(s)-1; i++ {
+        runesi := rune(s[i])
+        if runesi < 'a' || runesi > 'z' {
+            islower = false
+        } else {
+            islower = true
+        }
+    }
+    return islower
 }
