@@ -2,14 +2,19 @@ package sprint
 
 
 type Point struct {
-	x, y int
+    X int
+    Y int
 }
 
 func PointDiff(p1, p2 Point) Point {
-	if p1.x > p2.x || (p1.x == p2.x && p1.y > p2.y) {
-		return p1
-	} else {
-		return p2
-	}
+    if p1.X > p2.X {
+        return p1
+    } else if p2.X > p1.X {
+        return p2
+    }
 
+    if p1.Y >= p2.Y {
+        return p1
+    }
+    return p2
 }
