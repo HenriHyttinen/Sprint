@@ -11,4 +11,5 @@ func PointDiff(p1, p2 Point) Point {
 	} else {
 		return p2
 	}
+
 }
