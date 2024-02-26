@@ -1,7 +1,8 @@
 package sprint
 
-import
+import (
 	"strconv"
+)
 
 func EightQueensSolver() string {
 	var solutions []string
