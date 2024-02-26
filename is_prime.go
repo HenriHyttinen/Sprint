@@ -1,7 +1,5 @@
 package sprint
 
-import "math"
-
 func IsPrime(n int) bool {
     if n <= 1 {
         return false
@@ -10,11 +8,21 @@ func IsPrime(n int) bool {
         return true
     }
 
-    sqrt := int(math.Sqrt(float64(n))) + 1
+    sqrt := intSqrt(n) + 1
     for i := 2; i < sqrt; i++ {
         if n%i == 0 {
             return false
         }
     }
     return true
+}
+
+func intSqrt(n int) int {
+    x := n
+    y := 1
+    for x > y {
+        x = (x + y) / 2
+        y = n / x
+    }
+    return x
 }
