@@ -1,8 +1,5 @@
 package sprint
 
-import
-	"sort"
-
 func StrCompare(a, b string) int {
 	if a < b {
 		return -1
@@ -13,8 +10,13 @@ func StrCompare(a, b string) int {
 }
 
 func AdvancedSortWordArr(a []string, f func(a, b string) int) []string {
-	sort.Slice(a, func(i, j int) bool {
-		return f(a[i], a[j]) < 0
-	})
+	n := len(a)
+	for i := 0; i < n-1; i++ {
+		for j := 0; j < n-i-1; j++ {
+			if f(a[j], a[j+1]) > 0 {
+				a[j], a[j+1] = a[j+1], a[j]
+			}
+		}
+	}
 	return a
 }
