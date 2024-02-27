@@ -1,9 +1,6 @@
 package sprint
 
-import
-	"math"
-
-	func IsNegative(n int) bool {
+func IsNegative(n int) bool {
 	return n < 0
 }
 
@@ -17,13 +14,23 @@ func IsPrime(n int) bool {
 	if n%2 == 0 {
 		return false
 	}
-	maxDivisor := int(math.Sqrt(float64(n)))
+	maxDivisor := intSqrt(n)
 	for d := 3; d <= maxDivisor; d += 2 {
 		if n%d == 0 {
 			return false
 		}
 	}
 	return true
+}
+
+func intSqrt(n int) int {
+	x := n
+	y := (x + 1) / 2
+	for y < x {
+		x = y
+		y = (x + n/x) / 2
+	}
+	return x
 }
 
 func ArrMap(f func(int) bool, a []int) []bool {
