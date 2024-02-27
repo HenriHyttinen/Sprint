@@ -21,5 +21,4 @@ func IsSorted(f func(a, b string) int, arr []string) bool {
 		}
 	}
 	return true
-
 }
