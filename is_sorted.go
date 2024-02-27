@@ -10,15 +10,11 @@ func StrCompare(a, b string) int {
 }
 
 func IsSorted(f func(a, b string) int, arr []string) bool {
-	n := len(arr)
-	if n <= 1 {
-		return true
-	}
-
-	for i := 1; i < n; i++ {
-		if f(arr[i-1], arr[i]) > 0 {
-			return false
-		}
-	}
-	return true
+    n := len(arr)
+    for i := 1; i < n; i++ {
+        if f(arr[i-1], arr[i]) > 0 {
+            return false
+        }
+    }
+    return true
 }
