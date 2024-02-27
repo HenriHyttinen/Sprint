@@ -1,9 +1,5 @@
 package sprint
 
-import (
-	"unicode"
-)
-
 func ArrAny(f func(string) bool, a []string) bool {
 	for _, str := range a {
 		if f(str) {
@@ -15,7 +11,7 @@ func ArrAny(f func(string) bool, a []string) bool {
 
 func IsLower(s string) bool {
 	for _, char := range s {
-		if !unicode.IsLower(char) {
+		if !('a' <= byte(char) && byte(char) <= 'z') {
 			return false
 		}
 	}
@@ -24,7 +20,7 @@ func IsLower(s string) bool {
 
 func IsNumeric(s string) bool {
 	for _, char := range s {
-		if !unicode.IsNumber(char) {
+		if !('0' <= byte(char) && byte(char) <= '9') {
 			return false
 		}
 	}
@@ -33,7 +29,7 @@ func IsNumeric(s string) bool {
 
 func IsUpper(s string) bool {
 	for _, char := range s {
-		if !unicode.IsUpper(char) {
+		if !('A' <= byte(char) && byte(char) <= 'Z') {
 			return false
 		}
 	}
@@ -42,9 +38,25 @@ func IsUpper(s string) bool {
 
 func IsAlphanumeric(s string) bool {
 	for _, char := range s {
-		if !unicode.IsLetter(char) && !unicode.IsNumber(char) {
+		if !(isLower(byte(char)) || isUpper(byte(char)) || isNumeric(byte(char))) {
 			return false
 		}
 	}
 	return true
+}
+
+func isLower(char byte) bool {
+	return 'a' <= char && char <= 'z'
+}
+
+func isNumeric(char byte) bool {
+	return '0' <= char && char <= '9'
+}
+
+func isUpper(char byte) bool {
+	return 'A' <= char && char <= 'Z'
+}
+
+func isAlphanumeric(char byte) bool {
+	return isLower(char) || isUpper(char) || isNumeric(char)
 }
