@@ -41,6 +41,7 @@ func StrCompare(a, b string) int {
             return -1
         }
     }
+    return 0
 }
 
 func IsSorted(f func(a, b string) int, arr []string) bool {
