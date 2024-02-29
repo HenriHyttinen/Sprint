@@ -1,6 +1,6 @@
 package sprint
 
-func GCD(a, b int) int {
+func CalculateGCD(a, b int) int {
     min := a
     if b < a {
         min = b
@@ -15,5 +15,6 @@ func GCD(a, b int) int {
     }
 
     return gcd
+
 
 }
