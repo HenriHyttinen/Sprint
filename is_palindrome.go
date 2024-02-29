@@ -1,10 +1,7 @@
 package sprint
 
-import (
-    "strings"
-)
 func IsPalindrome(s string) bool {
-    s = strings.ToLower(s)
+    s = toLower(s)
 
     i := 0
     j := len(s) - 1
@@ -16,6 +13,7 @@ func IsPalindrome(s string) bool {
         for !isAlphanumeric(s[j]) && i < j {
             j--
         }
+
         if s[i] != s[j] {
             return false
         }
@@ -25,6 +23,18 @@ func IsPalindrome(s string) bool {
     }
 
     return true
+}
+
+func toLower(s string) string {
+    var lower string
+    for _, c := range s {
+        if c >= 'A' && c <= 'Z' {
+            lower += string(c + 32)
+        } else {
+            lower += string(c)
+        }
+    }
+    return lower
 }
 
 func isAlphanumeric(c byte) bool {
